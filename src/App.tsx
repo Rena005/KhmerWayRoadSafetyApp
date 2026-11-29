@@ -347,26 +347,26 @@ const destinations = [
 ]
 
 function Brand({ small = false }: { small?: boolean }) {
+  const [imageFailed, setImageFailed] = useState(false)
   return (
-    <div className={`brand ${small ? "small" : ""}`}>
-      <div className="brand-symbol">
-        <svg viewBox="0 0 38 38" fill="none">
-          <path
-            d="m9 27 8-17 5 10 7-9M9 27l12-7 8 8"
-            stroke="currentColor"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="28" cy="10" r="4" fill="currentColor" />
-        </svg>
-      </div>
-      <div>
-        <strong>
-          Khmer<span>Way</span>
-        </strong>
-        {!small && <p>Your Journey, A Safer Way.</p>}
-      </div>
+    <div
+      className={`brand relative !block aspect-[3.2/1] shrink-0 overflow-hidden rounded-md bg-white ${
+        small ? "w-[clamp(128px,38vw,180px)]" : "w-full max-w-[200px]"
+      }`}
+    >
+      {imageFailed ? (
+        <div className="flex h-full items-center justify-center gap-2 text-navy">
+          <Icon name="shield" size={24} />
+          <span className="text-sm font-bold">KhmerWay</span>
+        </div>
+      ) : (
+        <img
+          src="/images/khmerway-official-logo.webp"
+          alt="KhmerWay — Safer Routes. A Safer You."
+          className="absolute left-[-8%] top-[-49%] w-[116%] max-w-none"
+          onError={() => setImageFailed(true)}
+        />
+      )}
     </div>
   )
 }
@@ -1068,7 +1068,7 @@ function App() {
       </aside>
 
       <div className="main-shell">
-        <header className="topbar">
+        <header className="topbar max-[760px]:!h-auto max-[760px]:!gap-2 max-[760px]:!pb-3 max-[760px]:!pl-[max(12px,env(safe-area-inset-left))] max-[760px]:!pr-[max(12px,env(safe-area-inset-right))] max-[760px]:!pt-[max(48px,env(safe-area-inset-top))]">
           <div className="desktop-breadcrumb">
             Your safety, connected <span>/</span>{" "}
             <strong>
@@ -1082,28 +1082,31 @@ function App() {
           <div className="mobile-brand">
             <Brand small />
           </div>
-          <div className="topbar-right">
+          <div className="topbar-right shrink-0 max-[760px]:!gap-1">
             <span className="system-status">
               <i /> Demo workspace ready
             </span>
-            <div className="language-switch">
+            <div className="language-switch !gap-0 rounded-lg border border-slate-200 bg-slate-50 !text-sm !text-slate-600" role="group" aria-label="Display language">
               <Icon name="globe" size={15} />
               <button
-                className={language === "KH" ? "selected" : ""}
+                className={`min-h-11 min-w-11 rounded-lg ${language === "KH" ? "selected bg-blue-100" : ""}`}
+                aria-label="Switch to Khmer"
+                aria-pressed={language === "KH"}
                 onClick={() => setLanguage("KH")}
               >
                 KH
               </button>
-              <span>/</span>
               <button
-                className={language === "EN" ? "selected" : ""}
+                className={`min-h-11 min-w-11 rounded-lg ${language === "EN" ? "selected bg-blue-100" : ""}`}
+                aria-label="Switch to English"
+                aria-pressed={language === "EN"}
                 onClick={() => setLanguage("EN")}
               >
                 EN
               </button>
             </div>
             <button
-              className="notification-button"
+              className="notification-button flex min-h-11 min-w-11 items-center justify-center"
               aria-label="Notifications"
               onClick={() => setModal("notifications")}
             >
@@ -1115,7 +1118,7 @@ function App() {
               ) && <i />}
             </button>
             <button
-              className="avatar top-avatar"
+              className="avatar top-avatar max-[760px]:hidden"
               aria-label="Open profile"
               onClick={() => go("Profile")}
             >
