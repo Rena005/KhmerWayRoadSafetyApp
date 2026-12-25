@@ -1,702 +1,31 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
-
-type IconName = "home" | "map" | "route" | "plus" | "bookmark" | "user" | "bell" | "search" | "chevron" | "arrow" | "close" | "shield" | "drop" | "road" | "moon" | "warning" | "construction" | "location" | "layers" | "minus" | "check" | "clock" | "people" | "spark" | "send" | "help" | "settings" | "logout" | "car" | "bike" | "walk" | "upload" | "camera" | "heart" | "chart" | "globe" | "external" | "mic" | "share" | "trash"
-function Icon({
-  name,
-  size = 20,
-  ...props
-}: {
-  name: IconName
-  size?: number
-  className?: string
-}) {
-  const paths: Record<IconName, ReactNode> = {
-    home: (
-      <>
-        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
-      </>
-    ),
-    map: (
-      <>
-        <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" />
-        <path d="M9 3v15M15 6v15" />
-      </>
-    ),
-    route: (
-      <>
-        <circle cx="6" cy="5" r="2" />
-        <circle cx="18" cy="19" r="2" />
-        <path d="M8 5h7a4 4 0 0 1 0 8H9a3 3 0 0 0 0 6h7" />
-      </>
-    ),
-    plus: <path d="M12 5v14M5 12h14" />,
-    minus: <path d="M5 12h14" />,
-    bookmark: <path d="M6 3h12v18l-6-4-6 4Z" />,
-    user: (
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-      </>
-    ),
-    bell: (
-      <>
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
-      </>
-    ),
-    search: (
-      <>
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m16 16 5 5" />
-      </>
-    ),
-    chevron: <path d="m9 5 7 7-7 7" />,
-    arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
-    close: <path d="m6 6 12 12M6 18 18 6" />,
-    shield: (
-      <>
-        <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z" />
-        <path d="m8 12 3 3 5-6" />
-      </>
-    ),
-    drop: <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />,
-    road: (
-      <>
-        <path d="m6 3-4 18M18 3l4 18M12 3v4m0 3v4m0 3v4" />
-      </>
-    ),
-    moon: <path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z" />,
-    warning: (
-      <>
-        <path d="m12 3 10 18H2Z" />
-        <path d="M12 9v5m0 3v.1" />
-      </>
-    ),
-    construction: (
-      <>
-        <path d="M3 6h18v8H3zM6 14v7m12-7v7M5 6l6 8m1-8 6 8" />
-      </>
-    ),
-    location: (
-      <>
-        <path d="m21 3-7 18-3-8-8-3Z" />
-      </>
-    ),
-    layers: (
-      <>
-        <path d="m12 3 10 5-10 5L2 8ZM2 12l10 5 10-5M2 16l10 5 10-5" />
-      </>
-    ),
-    check: <path d="m5 12 4 4L19 6" />,
-    clock: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-    people: (
-      <>
-        <circle cx="9" cy="7" r="3" />
-        <path d="M2 21v-3a7 7 0 0 1 14 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 4 5v2" />
-      </>
-    ),
-    spark: (
-      <>
-        <path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4Z" />
-        <path d="M20 2v4m-2-2h4" />
-      </>
-    ),
-    send: (
-      <>
-        <path d="m22 2-7 20-4-9-9-4Z" />
-        <path d="m11 13 6-6" />
-      </>
-    ),
-    help: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1" />
-      </>
-    ),
-    settings: (
-      <>
-        <path d="m10 3-1 3-3 1-3 3 2 2-1 4 4 1 2 4 3-2 4 1 1-4 3-2-2-3 1-4-4-1-2-3Z" />
-        <circle cx="12" cy="12" r="3" />
-      </>
-    ),
-    logout: (
-      <>
-        <path d="M9 4H4v16h5m5-13 5 5-5 5m-6-5h11" />
-      </>
-    ),
-    car: (
-      <>
-        <path d="m4 10 2-6h12l2 6v9h-3v-3H7v3H4ZM4 10h16M7 13h1m8 0h1" />
-      </>
-    ),
-    bike: (
-      <>
-        <circle cx="5" cy="17" r="4" />
-        <circle cx="19" cy="17" r="4" />
-        <path d="m5 17 5-10 9 10H5l8-10m-5 0h5m2-4h3l1 5" />
-      </>
-    ),
-    walk: (
-      <>
-        <circle cx="14" cy="4" r="2" />
-        <path d="m10 21 3-7-3-5-3 4H4m6-4 4-1 3 5h4m-8 1 5 7" />
-      </>
-    ),
-    upload: (
-      <>
-        <path d="M4 16v5h16v-5M12 16V3m-5 5 5-5 5 5" />
-      </>
-    ),
-    camera: (
-      <>
-        <path d="M3 7h5l2-3h4l2 3h5v14H3Z" />
-        <circle cx="12" cy="13" r="4" />
-      </>
-    ),
-    heart: (
-      <path d="M12 21S2 14 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13Z" />
-    ),
-    chart: (
-      <>
-        <path d="M3 3v18h18M7 16v-5m5 5V6m5 10v-8" />
-      </>
-    ),
-    globe: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <ellipse cx="12" cy="12" rx="4" ry="9" />
-        <path d="M3 12h18" />
-      </>
-    ),
-    external: (
-      <>
-        <path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7" />
-      </>
-    ),
-    mic: (
-      <>
-        <rect x="9" y="2" width="6" height="12" rx="3" />
-        <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" />
-      </>
-    ),
-    share: (
-      <>
-        <circle cx="18" cy="4" r="3" />
-        <circle cx="6" cy="12" r="3" />
-        <circle cx="18" cy="20" r="3" />
-        <path d="m9 10 6-4M9 14l6 4" />
-      </>
-    ),
-    trash: (
-      <>
-        <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7" />
-      </>
-    ),
-  }
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      {...props}
-    >
-      {paths[name]}
-    </svg>
-  )
-}
-
-const categories: {
-  name: string
-  icon: IconName
-  color: string
-}[] = [
-  { name: "Flooding", icon: "drop", color: "blue" },
-  { name: "Road damage", icon: "road", color: "orange" },
-  { name: "Poor lighting", icon: "moon", color: "navy" },
-  { name: "Accident", icon: "warning", color: "red" },
-  { name: "Unsafe area", icon: "shield", color: "red" },
-  { name: "Construction", icon: "construction", color: "orange" },
-  { name: "Blocked road", icon: "road", color: "orange" },
-  { name: "Other hazard", icon: "warning", color: "navy" },
-]
-type Hazard = {
-  id: string
-  title: string
-  location: string
-  category: number
-  distance: string
-  time: string
-  severity: string
-  confirmations: number
-  status: string
-  x: number
-  y: number
-  own?: boolean
-  description?: string
-  notes?: string
-  observedAt?: string
-  accessible?: string
-  evidence?: {
-    url: string
-    type: string
-  }[]
-}
-const initialHazards: Hazard[] = [
-  {
-    id: "KW-2041",
-    title: "Flooded road",
-    location: "Street 163, Russian Market",
-    category: 0,
-    distance: "0.8 km",
-    time: "10 min ago",
-    severity: "High",
-    confirmations: 12,
-    status: "Confirmed",
-    x: 44,
-    y: 70,
-  },
-  {
-    id: "KW-2040",
-    title: "Road damage ahead",
-    location: "Street 289, Toul Kork",
-    category: 1,
-    distance: "1.2 km",
-    time: "25 min ago",
-    severity: "Medium",
-    confirmations: 8,
-    status: "Confirmed",
-    x: 28,
-    y: 39,
-  },
-  {
-    id: "KW-2039",
-    title: "Poor street lighting",
-    location: "Chbar Ampov, National Road 1",
-    category: 2,
-    distance: "2.4 km",
-    time: "1 hour ago",
-    severity: "Low",
-    confirmations: 5,
-    status: "Pending",
-    x: 72,
-    y: 76,
-  },
-  {
-    id: "KW-2038",
-    title: "Road construction",
-    location: "Monivong Boulevard",
-    category: 5,
-    distance: "1.6 km",
-    time: "35 min ago",
-    severity: "Medium",
-    confirmations: 4,
-    status: "Pending",
-    x: 52,
-    y: 35,
-  },
-]
-const routes = [
-  {
-    name: "Safest route",
-    score: 95,
-    time: 25,
-    distance: "8.2",
-    hazards: 0,
-    color: "teal",
-    description: "Good road conditions",
-    via: "via Norodom Boulevard",
-  },
-  {
-    name: "Balanced route",
-    score: 82,
-    time: 18,
-    distance: "6.5",
-    hazards: 2,
-    color: "blue",
-    description: "Mostly good conditions",
-    via: "via Monivong Boulevard",
-  },
-  {
-    name: "Fastest route",
-    score: 58,
-    time: 14,
-    distance: "5.1",
-    hazards: 4,
-    color: "orange",
-    description: "Caution required",
-    via: "via Street 163",
-  },
-]
-const floodPhoto =
-  "https://images.unsplash.com/photo-1657069345471-c54f2432b79c?auto=format&fit=crop&w=800&q=80"
-const destinations = [
-  "Royal Palace, Phnom Penh",
-  "Toul Kork, Phnom Penh",
-  "AEON Mall Phnom Penh",
-  "Russian Market, Phnom Penh",
-  "Phnom Penh International Airport",
-]
-
-function Brand({ small = false }: { small?: boolean }) {
-  const [imageFailed, setImageFailed] = useState(false)
-  return (
-    <div
-      className={`brand relative !block aspect-[3.2/1] shrink-0 overflow-hidden rounded-md bg-white ${
-        small ? "w-[clamp(128px,38vw,180px)]" : "w-full max-w-[200px]"
-      }`}
-    >
-      {imageFailed ? (
-        <div className="flex h-full items-center justify-center gap-2 text-navy">
-          <Icon name="shield" size={24} />
-          <span className="text-sm font-bold">KhmerWay</span>
-        </div>
-      ) : (
-        <img
-          src="/images/khmerway-official-logo.webp"
-          alt="KhmerWay — Safer Routes. A Safer You."
-          className="absolute left-[-8%] top-[-49%] w-[116%] max-w-none"
-          onError={() => setImageFailed(true)}
-        />
-      )}
-    </div>
-  )
-}
-
-function SafetyMap({
-  hazards,
-  onHazard,
-  showRoutes = true,
-  selectedRoute = 0,
-  large = false,
-  layer = "Standard",
-  onPick,
-}: {
-  hazards: Hazard[]
-  onHazard: (h: Hazard) => void
-  showRoutes?: boolean
-  selectedRoute?: number
-  large?: boolean
-  layer?: string
-  onPick?: (x: number, y: number) => void
-}) {
-  const [zoom, setZoom] = useState(1)
-  const [centered, setCentered] = useState(false)
-  return (
-    <div
-      className={`map-canvas ${
-        large ? "large-map" : ""
-      } layer-${layer.toLowerCase().replace(" ", "-")}`}
-    >
-      <div
-        className="map-art"
-        style={{ transform: `scale(${zoom})` }}
-        onClick={
-          onPick
-            ? (e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                onPick(
-                  ((e.clientX - r.left) / r.width) * 100,
-                  ((e.clientY - r.top) / r.height) * 100,
-                )
-              }
-            : undefined
-        }
-      >
-        <svg
-          className="city-map"
-          viewBox="0 0 1000 760"
-          preserveAspectRatio="xMidYMid slice"
-          aria-label="Illustrated Phnom Penh prototype map"
-        >
-          <defs>
-            <pattern
-              id="blocks"
-              width="54"
-              height="44"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(-13)"
-            >
-              <rect width="54" height="44" fill="#f3f1eb" />
-              <rect x="5" y="5" width="43" height="33" rx="2" fill="#e6e5df" />
-              <path
-                d="M16 8h12v12H16zm17 0h12v12H33zM8 24h17v11H8zm22 0h15v11H30z"
-                fill="#ecebe5"
-              />
-              <path d="M0 0h54M0 0v44" stroke="white" strokeWidth="5" />
-            </pattern>
-            <pattern
-              id="smallblocks"
-              width="39"
-              height="32"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(27)"
-            >
-              <rect width="39" height="32" fill="#f0efe8" />
-              <rect x="4" y="4" width="30" height="23" rx="2" fill="#e5e5dc" />
-              <path d="M0 0h39M0 0v32" stroke="white" strokeWidth="4" />
-            </pattern>
-            <filter id="routeShadow">
-              <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity=".15" />
-            </filter>
-          </defs>
-          <rect width="1000" height="760" fill="url(#blocks)" />
-          <path
-            d="M714-30C660 100 740 153 734 267S788 405 830 449 865 610 1000 628V0Z"
-            fill="url(#smallblocks)"
-          />
-          <path
-            d="M653-30C603 75 686 167 678 245S688 343 731 402 774 493 797 552 843 642 1000 680L1035 777C827 710 763 662 737 587S704 495 664 444 610 342 621 248 573 100 589-30Z"
-            fill="#b5dce3"
-          />
-          <path
-            d="M685 351c52-44 172-85 315-99v57c-132 13-232 48-286 90Z"
-            fill="#b5dce3"
-          />
-          <path
-            d="M686 351c52-44 172-85 315-99M714 399c54-42 154-77 286-90"
-            stroke="#a4cdd4"
-            fill="none"
-            strokeWidth="2"
-          />
-          <path
-            d="M589-30c-16 130 43 184 32 278s3 145 43 196 55 81 73 143 90 123 263 190"
-            stroke="#a5cfd6"
-            fill="none"
-            strokeWidth="2"
-          />
-          <path
-            d="m516 364 46-9 26 103-48 10ZM493 506l19-5 24 96-20 6ZM170 104l95-24 29 98-102 19ZM830 86l71 21-23 78-70-24Z"
-            fill="#cfe1bf"
-          />
-          <path
-            d="m562 228 25-5 22 97-27 7ZM370 563l57-14 24 83-61 16Z"
-            fill="#d4e5c8"
-          />
-          <g stroke="#ded9c7" strokeWidth="15" fill="none">
-            <path d="M-40 275 617 123M-20 560 653 400M285-30 485 790M480-30 681 790M-40 721 722 530M80-30 291 790M-20 421 636 269" />
-          </g>
-          <g stroke="#fffef9" strokeWidth="10" fill="none">
-            <path d="M-40 275 617 123M-20 560 653 400M285-30 485 790M480-30 681 790M-40 721 722 530M80-30 291 790M-20 421 636 269" />
-          </g>
-          <path
-            d="m650 370 80-20m-6 177 81-31"
-            stroke="#e0dbc8"
-            strokeWidth="15"
-          />
-          <path d="m650 370 80-20m-6 177 81-31" stroke="#fff" strokeWidth="9" />
-          <g fill="#92988e" fontSize="11" fontFamily="Inter, sans-serif">
-            <text x="117" y="246" transform="rotate(-13 117 246)">
-              Russian Federation Boulevard
-            </text>
-            <text x="352" y="398" transform="rotate(-13 352 398)">
-              Charles de Gaulle Boulevard
-            </text>
-            <text x="450" y="186" transform="rotate(76 450 186)">
-              Monivong Boulevard
-            </text>
-            <text x="553" y="513" transform="rotate(76 553 513)">
-              Norodom Boulevard
-            </text>
-            <text x="290" y="642" transform="rotate(-13 290 642)">
-              Mao Tse Toung Boulevard
-            </text>
-            <text x="175" y="473" transform="rotate(-13 175 473)">
-              Street 182
-            </text>
-            <text x="333" y="284" transform="rotate(-13 333 284)">
-              Street 110
-            </text>
-            <text x="92" y="602" transform="rotate(-13 92 602)">
-              Street 271
-            </text>
-          </g>
-          <g
-            fill="#677b70"
-            fontSize="12"
-            fontFamily="Inter, sans-serif"
-            fontWeight="500"
-          >
-            <text x="160" y="135">
-              Toul Kork
-            </text>
-            <text x="315" y="211">
-              Daun Penh
-            </text>
-            <text x="290" y="520">
-              Prampir Meakkakra
-            </text>
-            <text x="245" y="702">
-              Toul Tom Poung
-            </text>
-            <text x="798" y="610">
-              Chbar Ampov
-            </text>
-            <text x="781" y="155">
-              Chroy Changvar
-            </text>
-          </g>
-          <g
-            fill="#7d999a"
-            fontSize="12"
-            fontFamily="Inter, sans-serif"
-            fontStyle="italic"
-          >
-            <text x="665" y="165" transform="rotate(72 665 165)">
-              Tonlé Sap River
-            </text>
-            <text x="855" y="355" transform="rotate(-17 855 355)">
-              Mekong River
-            </text>
-          </g>
-          <g fill="#728466" fontSize="10" fontFamily="Inter, sans-serif">
-            <text x="532" y="393">
-              Royal
-            </text>
-            <text x="529" y="406">
-              Palace
-            </text>
-            <text x="512" y="571">
-              Independence
-            </text>
-            <text x="517" y="584">
-              Monument
-            </text>
-            <text x="356" y="612">
-              Olympic
-            </text>
-            <text x="355" y="624">
-              Stadium
-            </text>
-            <text x="554" y="270">
-              Wat Phnom
-            </text>
-          </g>
-          <g fill="#98b47c">
-            <circle cx="568" cy="245" r="8" />
-            <circle cx="525" cy="540" r="6" />
-            <rect x="550" y="375" width="17" height="16" rx="2" />
-          </g>
-          {showRoutes && (
-            <g
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#routeShadow)"
-            >
-              <path
-                d="m365 451 88-21 25 99 95-23 16 65"
-                stroke="white"
-                strokeWidth="11"
-              />
-              <path
-                d="m365 451 88-21 25 99 95-23 16 65"
-                stroke={selectedRoute === 2 ? "#F5A623" : "#a8bec9"}
-                strokeWidth="6"
-                strokeDasharray={selectedRoute === 2 ? "0" : "7 8"}
-              />
-              <path
-                d="m365 451-28-118 175-40 62 240 15 38"
-                stroke="white"
-                strokeWidth="12"
-              />
-              <path
-                d="m365 451-28-118 175-40 62 240 15 38"
-                stroke={selectedRoute === 1 ? "#0F56A1" : "#96b9d2"}
-                strokeWidth="6"
-              />
-              <path
-                d="m365 451-17-72 202-46 32 133-18 5 25 100"
-                stroke="white"
-                strokeWidth="13"
-              />
-              <path
-                d="m365 451-17-72 202-46 32 133-18 5 25 100"
-                stroke={selectedRoute === 0 ? "#158095" : "#92b9ae"}
-                strokeWidth="7"
-              />
-              <circle
-                cx="589"
-                cy="571"
-                r="8"
-                fill="#158095"
-                stroke="white"
-                strokeWidth="4"
-              />
-            </g>
-          )}
-        </svg>
-        {hazards
-          .filter((h) => h.status !== "Resolved")
-          .map((h) => (
-            <button
-              key={h.id}
-              className={`hazard-pin ${categories[h.category].color}`}
-              style={{ left: `${h.x}%`, top: `${h.y}%` }}
-              onClick={(e) => {
-                e.stopPropagation()
-                onHazard(h)
-              }}
-              aria-label={`${h.title}, ${h.status}`}
-            >
-              <Icon name={categories[h.category].icon} size={19} />
-            </button>
-          ))}
-        <div
-          className={`user-location ${centered ? "locate-pulse" : ""}`}
-          style={{ left: "36.5%", top: "59.3%" }}
-        >
-          <span />
-        </div>
-        {showRoutes && (
-          <div className="map-route-label">
-            <Icon name="shield" size={14} /> Safer route{" "}
-            <strong>{routes[selectedRoute].time} min</strong>
-          </div>
-        )}
-      </div>
-      <div className="map-zoom">
-        <button
-          aria-label="Zoom in"
-          onClick={() => setZoom((z) => Math.min(1.8, z + 0.15))}
-        >
-          <Icon name="plus" />
-        </button>
-        <button
-          aria-label="Zoom out"
-          onClick={() => setZoom((z) => Math.max(1, z - 0.15))}
-        >
-          <Icon name="minus" />
-        </button>
-      </div>
-      <button
-        className="locate-control"
-        aria-label="Center on current location"
-        onClick={() => {
-          setZoom(1)
-          setCentered(true)
-          setTimeout(() => setCentered(false), 1800)
-        }}
-      >
-        <Icon name="location" />
-      </button>
-      <div className="map-attribution">
-        Illustrated map · Phnom Penh <span>Prototype, not for navigation</span>
-      </div>
-      <div className="map-scale">
-        100 m <span />
-      </div>
-    </div>
-  )
-}
+import {
+  categories,
+  destinations,
+  floodPhoto,
+  initialHazards,
+  routes,
+} from "./assets/constants"
+import { Brand } from "./components/Brand"
+import { Icon } from "./components/Icon"
+import { SafetyMap } from "./components/SafetyMap"
+import { useAuth } from "./hooks/useAuth"
+import {
+  addSavedPlace,
+  confirmHazard,
+  createHazard,
+  fetchComments,
+  fetchHazards,
+  fetchMe,
+  postComment,
+  removeSavedPlace,
+  updateHazardStatus,
+  updateMe,
+  updateNotificationPrefs,
+  type CommentItem,
+  type SavedPlaceItem,
+} from "./services/api"
+import type { Hazard, IconName } from "./types/khmerway"
 
 function App() {
   const [tab, setTab] = useState("Home")
@@ -757,11 +86,54 @@ function App() {
   const [adminFilter, setAdminFilter] = useState("All")
   const [authMode, setAuthMode] = useState("Login")
   const [authError, setAuthError] = useState("")
+  const { firebaseUser, isAuthenticated, signInWithGoogle, signOut } = useAuth()
+  const [savedPlaceRecords, setSavedPlaceRecords] = useState<SavedPlaceItem[]>([])
+  const [remoteComments, setRemoteComments] = useState<CommentItem[]>([])
   const [comment, setComment] = useState("")
   const [comments, setComments] = useState<string[]>([])
   const fileInput = useRef<HTMLInputElement>(null)
   const modalRef = useRef<HTMLElement>(null)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => {
+    let active = true
+    fetchHazards()
+      .then((items) => {
+        if (active && items.length > 0) setHazards(items)
+      })
+      .catch((error) => {
+        console.error("Failed to fetch hazards:", error)
+      })
+    return () => {
+      active = false
+    }
+  }, [firebaseUser?.uid])
+  useEffect(() => {
+    let active = true
+    if (!firebaseUser) {
+      setSavedPlaceRecords([])
+      return () => {
+        active = false
+      }
+    }
+    fetchMe()
+      .then(({ user, preferences, savedPlaces }) => {
+        if (!active) return
+        setProfileName(user.displayName)
+        setProfileEmail(user.email)
+        setProfileLocation(user.location)
+        setNoticeSettings(preferences)
+        setSavedPlaceRecords(savedPlaces)
+        if (savedPlaces.length > 0) {
+          setSaved(savedPlaces.map((p) => p.name))
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load account profile:", error)
+      })
+    return () => {
+      active = false
+    }
+  }, [firebaseUser?.uid])
   useEffect(() => {
     if (!modal) return
     const previousFocus = document.activeElement as HTMLElement | null
@@ -830,49 +202,82 @@ function App() {
   function openHazard(h: Hazard) {
     setActiveHazard(h)
     setComments([])
+    setRemoteComments([])
     setModal("hazard")
+    fetchComments(h.id)
+      .then((items) => setRemoteComments(items))
+      .catch((error) => console.error("Failed to load comments:", error))
   }
-  function updateHazard(status: string) {
+  async function updateHazard(status: string, isCommunityConfirm = false) {
     if (!activeHazard) return
-    const updated = {
-      ...activeHazard,
-      status,
-      confirmations:
-        status === "Confirmed"
-          ? activeHazard.confirmations + 1
-          : activeHazard.confirmations,
+    if (!isAuthenticated) {
+      setModal("auth")
+      notify("Please sign in with Google to update road reports.")
+      return
     }
-    setHazards((old) => old.map((h) => (h.id === updated.id ? updated : h)))
-    setActiveHazard(updated)
-    notify(
-      status === "Resolved"
-        ? "Resolution recorded in this demo. Thank you for the update."
-        : "Your community confirmation was added.",
-    )
+    try {
+      let updated: Hazard
+      if (isCommunityConfirm) {
+        const result = await confirmHazard(activeHazard.id)
+        updated = result.hazard
+        if (result.alreadyConfirmed) {
+          notify("You have already confirmed this report.")
+          setActiveHazard(updated)
+          return
+        }
+      } else {
+        updated = await updateHazardStatus(activeHazard.id, status)
+      }
+      setHazards((old) => old.map((h) => (h.id === updated.id ? updated : h)))
+      setActiveHazard(updated)
+      notify(
+        status === "Resolved"
+          ? "Resolution saved. Thank you for the update."
+          : status === "Rejected"
+            ? "Report marked as rejected."
+            : "Your community confirmation was saved.",
+      )
+    } catch (error) {
+      notify(
+        error instanceof Error
+          ? error.message
+          : "Unable to update this report right now.",
+      )
+    }
   }
-  function submitReport() {
-    const id = `KW-${2042 + hazards.length - 4}`
-    const newHazard = {
-      id,
-      title: categories[reportCategory ?? 0].name,
-      location: reportLocation,
-      category: reportCategory ?? 0,
-      distance: "Nearby",
-      time: "Just now",
-      severity,
-      confirmations: 0,
-      status: "Pending",
-      own: true,
-      description,
-      notes: reportNotes,
-      observedAt: reportDate,
-      accessible,
-      evidence: photos,
-      ...pickedPoint,
+  async function submitReport() {
+    if (!isAuthenticated) {
+      setModal("auth")
+      notify("Please sign in with Google before submitting a hazard report.")
+      return
     }
-    setHazards((old) => [newHazard, ...old])
-    setReportId(id)
-    setStep(6)
+    try {
+      const safeEvidence = photos.filter(
+        (p) => p.url.startsWith("https://") || p.url.startsWith("http://"),
+      )
+      const created = await createHazard({
+        title: categories[reportCategory ?? 0].name,
+        location: reportLocation,
+        category: reportCategory ?? 0,
+        severity,
+        description,
+        notes: reportNotes,
+        observedAt: reportDate,
+        accessible,
+        evidence: safeEvidence,
+        x: pickedPoint.x,
+        y: pickedPoint.y,
+      })
+      setHazards((old) => [created, ...old])
+      setReportId(created.id)
+      setStep(6)
+    } catch (error) {
+      notify(
+        error instanceof Error
+          ? error.message
+          : "Unable to submit report right now.",
+      )
+    }
   }
   function sendMessage(text: string) {
     if (!text.trim()) return
@@ -1057,10 +462,17 @@ function App() {
             tabIndex={0}
             onKeyDown={(e) => e.key === "Enter" && go("Profile")}
           >
-            <div className="avatar">SD</div>
+            <div className="avatar">
+              {profileName
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part[0]?.toUpperCase() ?? "")
+                .join("") || "KW"}
+            </div>
             <div>
               <strong>{profileName}</strong>
-              <span>Community member</span>
+              <span>{isAuthenticated ? "Signed in" : "Guest view"}</span>
             </div>
             <Icon name="chevron" size={15} />
           </div>
@@ -1586,7 +998,25 @@ function App() {
                           <button
                             className="icon-button"
                             aria-label={`Unsave ${s}`}
-                            onClick={() => {
+                            onClick={async () => {
+                              const match = savedPlaceRecords.find(
+                                (p) => p.name === s,
+                              )
+                              if (isAuthenticated && match) {
+                                try {
+                                  await removeSavedPlace(match.id)
+                                  setSavedPlaceRecords((old) =>
+                                    old.filter((p) => p.id !== match.id),
+                                  )
+                                } catch (error) {
+                                  notify(
+                                    error instanceof Error
+                                      ? error.message
+                                      : "Unable to remove saved place.",
+                                  )
+                                  return
+                                }
+                              }
                               setSaved(saved.filter((x) => x !== s))
                               notify("Removed from saved places.")
                             }}
@@ -1726,14 +1156,25 @@ function App() {
                           <Icon name="chevron" size={16} />
                         </button>
                       ))}
-                      <button onClick={() => setModal("auth")}>
+                      <button
+                        onClick={async () => {
+                          if (isAuthenticated) {
+                            await signOut()
+                            notify("Signed out successfully.")
+                          } else {
+                            setModal("auth")
+                          }
+                        }}
+                      >
                         <Icon name="logout" />
-                        <span>Try login / registration</span>
+                        <span>
+                          {isAuthenticated ? "Sign out" : "Sign in with Google"}
+                        </span>
                         <Icon name="chevron" size={16} />
                       </button>
                       <button onClick={() => go("Admin")}>
                         <Icon name="chart" />
-                        <span>Admin workspace (demo)</span>
+                        <span>Admin workspace</span>
                         <Icon name="chevron" size={16} />
                       </button>
                     </div>
@@ -2754,13 +2195,13 @@ function App() {
                     <button
                       className="primary"
                       disabled={activeHazard.status === "Resolved"}
-                      onClick={() => {
-                        if (confirmedReports.includes(activeHazard.id)) {
-                          notify("You have already confirmed this report.")
-                          return
-                        }
-                        updateHazard("Confirmed")
-                        setConfirmedReports((old) => [...old, activeHazard.id])
+                      onClick={async () => {
+                        await updateHazard("Confirmed", true)
+                        setConfirmedReports((old) =>
+                          old.includes(activeHazard.id)
+                            ? old
+                            : [...old, activeHazard.id],
+                        )
                       }}
                     >
                       <Icon name="check" size={16} />I can confirm this
@@ -2807,23 +2248,51 @@ function App() {
                       <small>Sample comment · 8 min ago</small>
                     </div>
                   </div>
+                  {remoteComments.map((c) => (
+                    <div className="sample-comment" key={c.id}>
+                      <span className="avatar">
+                        {c.authorName.slice(0, 2).toUpperCase()}
+                      </span>
+                      <div>
+                        <strong>{c.authorName}</strong>
+                        <p>{c.content}</p>
+                        <small>{c.createdAt}</small>
+                      </div>
+                    </div>
+                  ))}
                   {comments.map((c, i) => (
                     <div className="sample-comment" key={i}>
                       <span className="avatar">SD</span>
                       <div>
                         <strong>{profileName}</strong>
                         <p>{c}</p>
-                        <small>Just now · Demo comment</small>
+                        <small>Just now</small>
                       </div>
                     </div>
                   ))}
                   <form
                     className="comment-form"
-                    onSubmit={(e) => {
+                    onSubmit={async (e) => {
                       e.preventDefault()
-                      if (comment.trim()) {
-                        setComments((old) => [...old, comment])
+                      if (!comment.trim()) return
+                      if (!isAuthenticated) {
+                        setModal("auth")
+                        notify("Please sign in with Google to post updates.")
+                        return
+                      }
+                      try {
+                        const created = await postComment(
+                          activeHazard.id,
+                          comment.trim(),
+                        )
+                        setRemoteComments((old) => [...old, created])
                         setComment("")
+                      } catch (error) {
+                        notify(
+                          error instanceof Error
+                            ? error.message
+                            : "Unable to post comment right now.",
+                        )
                       }
                     }}
                   >
@@ -2850,8 +2319,8 @@ function App() {
                 <div className="modal-eyebrow">COMMUNITY UPDATE</div>
                 <h2>Has this hazard been fixed?</h2>
                 <p className="modal-subtitle">
-                  Only confirm if you have observed the road yourself. This
-                  action updates the sample report in this session.
+                  Only confirm if you have observed the road yourself. Marking
+                  this report resolved updates it for the community.
                 </p>
                 <div className="modal-actions">
                   <button
@@ -3070,8 +2539,22 @@ function App() {
                 ))}
                 <button
                   className="primary full"
-                  onClick={() => {
-                    notify("Notification preferences saved for this session.")
+                  onClick={async () => {
+                    if (isAuthenticated) {
+                      try {
+                        const savedPrefs =
+                          await updateNotificationPrefs(noticeSettings)
+                        setNoticeSettings(savedPrefs)
+                      } catch (error) {
+                        notify(
+                          error instanceof Error
+                            ? error.message
+                            : "Unable to save preferences.",
+                        )
+                        return
+                      }
+                    }
+                    notify("Notification preferences saved.")
                     setModal(null)
                   }}
                 >
@@ -3084,10 +2567,29 @@ function App() {
                 <div className="modal-eyebrow">MAKE YOURSELF AT HOME</div>
                 <h2>Edit your profile</h2>
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault()
+                    if (isAuthenticated) {
+                      try {
+                        const updated = await updateMe({
+                          displayName: profileName,
+                          email: profileEmail,
+                          location: profileLocation,
+                        })
+                        setProfileName(updated.displayName)
+                        setProfileEmail(updated.email)
+                        setProfileLocation(updated.location)
+                      } catch (error) {
+                        notify(
+                          error instanceof Error
+                            ? error.message
+                            : "Unable to update profile.",
+                        )
+                        return
+                      }
+                    }
                     setModal(null)
-                    notify("Profile updated for this session.")
+                    notify("Profile updated.")
                   }}
                 >
                   <label className="field-label">
@@ -3125,13 +2627,27 @@ function App() {
                 <div className="modal-eyebrow">KEEP IT CLOSE</div>
                 <h2>Add a favorite place</h2>
                 <form
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault()
                     const data = new FormData(e.currentTarget)
                     const name = String(data.get("name")).trim()
+                    const address = String(data.get("address")).trim()
                     if (saved.includes(name)) {
                       notify("This place is already saved.")
                       return
+                    }
+                    if (isAuthenticated) {
+                      try {
+                        const created = await addSavedPlace(name, address)
+                        setSavedPlaceRecords((old) => [created, ...old])
+                      } catch (error) {
+                        notify(
+                          error instanceof Error
+                            ? error.message
+                            : "Unable to save place.",
+                        )
+                        return
+                      }
                     }
                     setSaved([...saved, name])
                     setModal(null)
@@ -3168,133 +2684,35 @@ function App() {
                   <Icon name="route" size={52} />
                   <span>Your Journey, A Safer Way.</span>
                 </div>
-                <div className="auth-tabs">
-                  {["Login", "Register"].map((t) => (
-                    <button
-                      className={authMode === t ? "active" : ""}
-                      onClick={() => {
-                        setAuthMode(t)
-                        setAuthError("")
-                      }}
-                      key={t}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-                <h2>
-                  {authMode === "Login"
-                    ? "Welcome back."
-                    : "Safer roads start with you."}
-                </h2>
-                <p className="muted">Demo only — no real account is created.</p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    const data = new FormData(e.currentTarget)
-                    if (
-                      authMode === "Register" &&
-                      data.get("password") !== data.get("confirm")
-                    ) {
-                      setAuthError("Passwords do not match. Please try again.")
-                      return
+                <h2>Safer roads start with you.</h2>
+                <p className="muted">
+                  Sign in with your Google account to submit road reports,
+                  confirm hazards, post updates, and sync saved places across
+                  sessions.
+                </p>
+                <button
+                  className="primary full"
+                  onClick={async () => {
+                    try {
+                      await signInWithGoogle()
+                      setModal(null)
+                      notify("Signed in with Google.")
+                    } catch (error) {
+                      notify(
+                        error instanceof Error
+                          ? error.message
+                          : "Google sign-in failed. Please try again.",
+                      )
                     }
-                    if (authMode === "Register")
-                      setProfileName(String(data.get("name")))
-                    setModal(null)
-                    notify(
-                      authMode === "Login"
-                        ? "Demo sign-in successful. No real authentication is connected."
-                        : "Demo registration complete. No real account was created.",
-                    )
                   }}
                 >
-                  {authMode === "Register" && (
-                    <>
-                      <label className="field-label">
-                        Full name
-                        <input required name="name" autoComplete="name" />
-                      </label>
-                      <label className="field-label">
-                        Phone number
-                        <input required type="tel" autoComplete="tel" />
-                      </label>
-                    </>
-                  )}
-                  <label className="field-label">
-                    Email address
-                    <input required type="email" autoComplete="email" />
-                  </label>
-                  <label className="field-label">
-                    Password
-                    <input
-                      required
-                      name="password"
-                      type="password"
-                      minLength={8}
-                      autoComplete={
-                        authMode === "Login"
-                          ? "current-password"
-                          : "new-password"
-                      }
-                    />
-                  </label>
-                  {authMode === "Register" && (
-                    <label className="field-label">
-                      Confirm password
-                      <input
-                        required
-                        name="confirm"
-                        type="password"
-                        minLength={8}
-                      />
-                    </label>
-                  )}
-                  {authMode === "Login" ? (
-                    <div className="auth-options">
-                      <label>
-                        <input type="checkbox" />
-                        Remember me
-                      </label>
-                      <button
-                        type="button"
-                        className="text-button"
-                        onClick={() => setModal("forgot")}
-                      >
-                        Forgot password?
-                      </button>
-                    </div>
-                  ) : (
-                    <label className="terms-check">
-                      <input required type="checkbox" />I agree to the demo
-                      terms & community guidelines.
-                    </label>
-                  )}
-                  {authError && <p className="form-error">{authError}</p>}
-                  <button className="primary full">
-                    {authMode === "Login"
-                      ? "Log in to demo"
-                      : "Create demo account"}
-                  </button>
-                </form>
-                <div className="auth-divider">or continue with</div>
-                <button
-                  className="secondary full"
-                  onClick={() =>
-                    notify(
-                      "Google sign-in is not connected. Use the demo email form instead.",
-                    )
-                  }
-                >
                   <Icon name="globe" size={18} />
-                  Google
+                  Continue with Google
                 </button>
-                <button
-                  className="text-button full"
-                  onClick={() => setModal("otp")}
-                >
-                  Try phone verification
-                </button>
+                <p className="muted" style={{ marginTop: 12, textAlign: "center" }}>
+                  Need email/password or phone sign-in? Enable those providers
+                  in your Firebase Console authentication settings.
+                </p>
               </div>
             )}
             {(modal === "forgot" || modal === "otp") && (

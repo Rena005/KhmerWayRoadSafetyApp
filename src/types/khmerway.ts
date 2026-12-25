@@ -1,0 +1,64 @@
+export type IconName =
+  | "home"
+  | "map"
+  | "route"
+  | "plus"
+  | "bookmark"
+  | "user"
+  | "bell"
+  | "search"
+  | "chevron"
+  | "arrow"
+  | "close"
+  | "shield"
+  | "drop"
+  | "road"
+  | "moon"
+  | "warning"
+  | "construction"
+  | "location"
+  | "layers"
+  | "minus"
+  | "check"
+  | "clock"
+  | "people"
+  | "spark"
+  | "send"
+  | "help"
+  | "settings"
+  | "logout"
+  | "car"
+  | "bike"
+  | "walk"
+  | "upload"
+  | "camera"
+  | "heart"
+  | "chart"
+  | "globe"
+  | "external"
+  | "mic"
+  | "share"
+  | "trash"
+
+export type Hazard = {
+  id: string
+  title: string
+  location: string
+  category: number
+  distance: string
+  time: string
+  severity: string
+  confirmations: number
+  status: string
+  x: number
+  y: number
+  own?: boolean
+  description?: string
+  notes?: string
+  observedAt?: string
+  accessible?: string
+  evidence?: {
+    url: string
+    type: string
+  }[]
+}
